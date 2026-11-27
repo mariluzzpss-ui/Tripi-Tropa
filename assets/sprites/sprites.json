@@ -1,0 +1,482 @@
+{
+ "aldeas/egipcios_1": {
+  "ancla": [
+   30,
+   26
+  ],
+  "bandera": [
+   29,
+   6
+  ]
+ },
+ "aldeas/egipcios_2": {
+  "ancla": [
+   31,
+   26
+  ],
+  "bandera": [
+   46,
+   5
+  ]
+ },
+ "aldeas/egipcios_3": {
+  "ancla": [
+   41,
+   43
+  ],
+  "bandera": [
+   41,
+   -3
+  ]
+ },
+ "aldeas/neutral_1": {
+  "ancla": [
+   30,
+   20
+  ]
+ },
+ "aldeas/neutral_2": {
+  "ancla": [
+   30,
+   21
+  ]
+ },
+ "aldeas/neutral_3": {
+  "ancla": [
+   30,
+   21
+  ]
+ },
+ "aldeas/romanos_1": {
+  "ancla": [
+   30,
+   25
+  ],
+  "bandera": [
+   34,
+   7
+  ]
+ },
+ "aldeas/romanos_2": {
+  "ancla": [
+   35,
+   25
+  ],
+  "bandera": [
+   51,
+   7
+  ]
+ },
+ "aldeas/romanos_3": {
+  "ancla": [
+   32,
+   43
+  ],
+  "bandera": [
+   32,
+   11
+  ]
+ },
+ "aldeas/samurais_1": {
+  "ancla": [
+   30,
+   23
+  ],
+  "bandera": [
+   32,
+   3
+  ]
+ },
+ "aldeas/samurais_2": {
+  "ancla": [
+   35,
+   27
+  ],
+  "bandera": [
+   49,
+   7
+  ]
+ },
+ "aldeas/samurais_3": {
+  "ancla": [
+   30,
+   49
+  ],
+  "bandera": [
+   30,
+   2
+  ]
+ },
+ "aldeas/vikingos_1": {
+  "ancla": [
+   30,
+   35
+  ],
+  "bandera": [
+   30,
+   11
+  ]
+ },
+ "aldeas/vikingos_2": {
+  "ancla": [
+   34,
+   36
+  ],
+  "bandera": [
+   44,
+   12
+  ]
+ },
+ "aldeas/vikingos_3": {
+  "ancla": [
+   30,
+   53
+  ],
+  "bandera": [
+   30,
+   1
+  ]
+ },
+ "casillas/bosque_1": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/bosque_2": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/bosque_3": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/llanura_1": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/llanura_2": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/llanura_3": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/montana_1": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/montana_2": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "casillas/montana_3": {
+  "ancla": [
+   51,
+   43
+  ]
+ },
+ "decorado/arbol_1": {
+  "ancla": [
+   11,
+   26
+  ]
+ },
+ "decorado/arbol_2": {
+  "ancla": [
+   11,
+   26
+  ]
+ },
+ "decorado/arbol_3": {
+  "ancla": [
+   11,
+   24
+  ]
+ },
+ "decorado/monte_1": {
+  "ancla": [
+   19,
+   29
+  ]
+ },
+ "decorado/monte_2": {
+  "ancla": [
+   28,
+   42
+  ]
+ },
+ "decorado/nube_1": {
+  "ancla": [
+   61,
+   23
+  ]
+ },
+ "decorado/nube_2": {
+  "ancla": [
+   75,
+   60
+  ]
+ },
+ "decorado/nube_3": {
+  "ancla": [
+   32,
+   44
+  ]
+ },
+ "decorado/pino_1": {
+  "ancla": [
+   12,
+   28
+  ]
+ },
+ "decorado/pino_2": {
+  "ancla": [
+   14,
+   30
+  ]
+ },
+ "decorado/pino_3": {
+  "ancla": [
+   13,
+   29
+  ]
+ },
+ "decorado/pino_4": {
+  "ancla": [
+   12,
+   24
+  ]
+ },
+ "decorado/roca_1": {
+  "ancla": [
+   6,
+   6
+  ]
+ },
+ "decorado/roca_2": {
+  "ancla": [
+   7,
+   7
+  ]
+ },
+ "decorado/roca_3": {
+  "ancla": [
+   6,
+   6
+  ]
+ },
+ "efectos/anillo": {
+  "ancla": [
+   60,
+   30
+  ]
+ },
+ "efectos/brillo": {
+  "ancla": [
+   32,
+   32
+  ]
+ },
+ "efectos/humo": {
+  "ancla": [
+   24,
+   24
+  ]
+ },
+ "efectos/rayo": {
+  "ancla": [
+   30,
+   260
+  ]
+ },
+ "efectos/resalte": {
+  "ancla": [
+   48,
+   24
+  ]
+ },
+ "efectos/vineta": {
+  "ancla": [
+   0,
+   0
+  ]
+ },
+ "iconos/casa": {
+  "ancla": [
+   15,
+   19
+  ]
+ },
+ "iconos/corazon": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/cursor": {
+  "ancla": [
+   3,
+   3
+  ]
+ },
+ "iconos/emblema_egipcios": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/emblema_romanos": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/emblema_samurais": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/emblema_vikingos": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/escudo": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/espada": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/mover": {
+  "ancla": [
+   11,
+   11
+  ]
+ },
+ "iconos/trufa": {
+  "ancla": [
+   13,
+   13
+  ]
+ },
+ "tropas/egipcios_campeon": {
+  "ancla": [
+   37,
+   109
+  ]
+ },
+ "tropas/egipcios_escudero": {
+  "ancla": [
+   18,
+   78
+  ]
+ },
+ "tropas/egipcios_guerrero": {
+  "ancla": [
+   18,
+   78
+  ]
+ },
+ "tropas/egipcios_jinete": {
+  "ancla": [
+   33,
+   90
+  ]
+ },
+ "tropas/romanos_campeon": {
+  "ancla": [
+   37,
+   109
+  ]
+ },
+ "tropas/romanos_escudero": {
+  "ancla": [
+   18,
+   69
+  ]
+ },
+ "tropas/romanos_guerrero": {
+  "ancla": [
+   18,
+   69
+  ]
+ },
+ "tropas/romanos_jinete": {
+  "ancla": [
+   33,
+   80
+  ]
+ },
+ "tropas/samurais_campeon": {
+  "ancla": [
+   37,
+   109
+  ]
+ },
+ "tropas/samurais_escudero": {
+  "ancla": [
+   21,
+   63
+  ]
+ },
+ "tropas/samurais_guerrero": {
+  "ancla": [
+   21,
+   63
+  ]
+ },
+ "tropas/samurais_jinete": {
+  "ancla": [
+   33,
+   79
+  ]
+ },
+ "tropas/vikingos_campeon": {
+  "ancla": [
+   37,
+   109
+  ]
+ },
+ "tropas/vikingos_escudero": {
+  "ancla": [
+   22,
+   66
+  ]
+ },
+ "tropas/vikingos_guerrero": {
+  "ancla": [
+   22,
+   66
+  ]
+ },
+ "tropas/vikingos_jinete": {
+  "ancla": [
+   33,
+   81
+  ]
+ }
+}
