@@ -17,7 +17,7 @@ BONO_BOSQUE = 1           # +1 de defensa para quien está en un bosque
 CAMINABLES = ("llanura", "bosque")
 
 # Las cuatro etnias (civilizaciones)
-ETNIAS = ["Romanos", "Vikingos", "Egipcios", "Samuráis"]
+ETNIAS = ["MOROS", "BLANCOS", "NEGROS", "ASIATICOS"]
 
 # Tipos de tropa. "nivel" = nivel mínimo del asentamiento para entrenarla.
 TROPAS = {
