@@ -4,20 +4,27 @@
 ANCHO, ALTO = 1280, 720
 FPS = 60
 
+# --- Mapa ---
+# Tamaños de isla que se pueden elegir en el menú: (casillas por lado, rondas máximas).
+# En mapas grandes la conquista tarda más, así que hay más rondas.
+TAMAÑOS = {"PEQUEÑO": (12, 25), "NORMAL": (18, 35), "ENORME": (24, 45)}
+TAMAÑO_INICIAL = "NORMAL"
+PARTE_DE_MAR = 0.45       # el 45 % más bajo del relieve es mar
+PARTE_DE_MONTAÑA = 0.10   # el 10 % más alto de la tierra son montañas
+PARTE_DE_BOSQUE = 0.32    # el 32 % más húmedo de las llanuras son bosques
+CASILLAS_POR_ALDEA = 13   # una aldea neutral por cada 13 casillas de tierra
+
 # --- Reglas del juego ---
-TAMAÑO_MAPA = 12          # el tablero es de 12 x 12 casillas
-MAX_RONDAS = 25           # si nadie gana antes, gana quien tenga más puntos
-TRUFAS_INICIALES = 5
+MONEDAS_INICIALES = 5
 NIVEL_MAXIMO = 3          # nivel máximo de un asentamiento
 COSTE_MEJORA = 4          # mejorar cuesta 4 x nivel actual
-ALDEAS_LIBRES = 6         # asentamientos neutrales repartidos por el mapa
 BONO_BOSQUE = 1           # +1 de defensa para quien está en un bosque
 
 # Tipos de casilla por los que se puede caminar
 CAMINABLES = ("llanura", "bosque")
 
-# Las cuatro etnias (civilizaciones)
-ETNIAS = ["MOROS", "BLANCOS", "NEGROS", "ASIATICOS"]
+# Las cuatro etnias y los dibujos (sprites) que usa cada una. Todas tienen las mismas reglas.
+ETNIAS = {"Romanos": "romanos", "Vikingos": "vikingos", "Árabes": "arabes", "Samuráis": "samurais"}
 
 # Tipos de tropa. "nivel" = nivel mínimo del asentamiento para entrenarla.
 TROPAS = {
@@ -26,3 +33,6 @@ TROPAS = {
     "Escudero": {"vida": 14, "daño": 3, "defensa": 2, "movimiento": 1, "coste": 3, "nivel": 2},
     "Campeón":  {"vida": 22, "daño": 6, "defensa": 2, "movimiento": 1, "coste": 7, "nivel": 3},
 }
+
+# --- Día y noche (solo visual) ---
+RONDAS_POR_DIA = 4        # cada 4 rondas pasa un día entero: amanecer, día, atardecer y noche

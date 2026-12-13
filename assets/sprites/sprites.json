@@ -1,139 +1,139 @@
 {
- "aldeas/egipcios_1": {
+ "aldeas/arabes_1": {
   "ancla": [
-   30,
-   26
+   54,
+   44
   ],
   "bandera": [
-   29,
-   6
+   59,
+   1
   ]
  },
- "aldeas/egipcios_2": {
+ "aldeas/arabes_2": {
   "ancla": [
-   31,
-   26
+   39,
+   41
   ],
   "bandera": [
-   46,
-   5
+   58,
+   1
   ]
  },
- "aldeas/egipcios_3": {
+ "aldeas/arabes_3": {
   "ancla": [
-   41,
-   43
+   36,
+   50
   ],
   "bandera": [
-   41,
-   -3
+   36,
+   2
   ]
  },
  "aldeas/neutral_1": {
   "ancla": [
    30,
-   20
+   29
   ]
  },
  "aldeas/neutral_2": {
   "ancla": [
-   30,
-   21
+   36,
+   27
   ]
  },
  "aldeas/neutral_3": {
   "ancla": [
-   30,
-   21
+   31,
+   23
   ]
  },
  "aldeas/romanos_1": {
   "ancla": [
    30,
-   25
+   37
   ],
   "bandera": [
-   34,
-   7
+   36,
+   9
   ]
  },
  "aldeas/romanos_2": {
   "ancla": [
-   35,
-   25
+   45,
+   32
   ],
   "bandera": [
-   51,
-   7
+   66,
+   8
   ]
  },
  "aldeas/romanos_3": {
   "ancla": [
-   32,
-   43
+   35,
+   48
   ],
   "bandera": [
-   32,
-   11
+   35,
+   12
   ]
  },
  "aldeas/samurais_1": {
   "ancla": [
    30,
-   23
+   34
   ],
   "bandera": [
-   32,
+   34,
    3
   ]
  },
  "aldeas/samurais_2": {
   "ancla": [
-   35,
-   27
+   45,
+   35
   ],
   "bandera": [
-   49,
-   7
+   63,
+   9
   ]
  },
  "aldeas/samurais_3": {
   "ancla": [
-   30,
-   49
+   32,
+   54
   ],
   "bandera": [
-   30,
-   2
+   32,
+   1
   ]
  },
  "aldeas/vikingos_1": {
   "ancla": [
-   30,
-   35
+   33,
+   53
   ],
   "bandera": [
-   30,
-   11
+   33,
+   15
   ]
  },
  "aldeas/vikingos_2": {
   "ancla": [
-   34,
-   36
+   43,
+   47
   ],
   "bandera": [
-   44,
-   12
+   56,
+   15
   ]
  },
  "aldeas/vikingos_3": {
   "ancla": [
-   30,
-   53
+   31,
+   59
   ],
   "bandera": [
-   30,
+   31,
    1
   ]
  },
@@ -281,18 +281,6 @@
    6
   ]
  },
- "efectos/anillo": {
-  "ancla": [
-   60,
-   30
-  ]
- },
- "efectos/brillo": {
-  "ancla": [
-   32,
-   32
-  ]
- },
  "efectos/humo": {
   "ancla": [
    24,
@@ -335,7 +323,7 @@
    3
   ]
  },
- "iconos/emblema_egipcios": {
+ "iconos/emblema_arabes": {
   "ancla": [
    11,
    11
@@ -371,40 +359,40 @@
    11
   ]
  },
+ "iconos/moneda": {
+  "ancla": [
+   13,
+   12
+  ]
+ },
  "iconos/mover": {
   "ancla": [
    11,
    11
   ]
  },
- "iconos/trufa": {
-  "ancla": [
-   13,
-   13
-  ]
- },
- "tropas/egipcios_campeon": {
+ "tropas/arabes_campeon": {
   "ancla": [
    37,
    109
   ]
  },
- "tropas/egipcios_escudero": {
+ "tropas/arabes_escudero": {
   "ancla": [
    18,
-   78
+   64
   ]
  },
- "tropas/egipcios_guerrero": {
+ "tropas/arabes_guerrero": {
   "ancla": [
    18,
-   78
+   64
   ]
  },
- "tropas/egipcios_jinete": {
+ "tropas/arabes_jinete": {
   "ancla": [
-   33,
-   90
+   28,
+   79
   ]
  },
  "tropas/romanos_campeon": {

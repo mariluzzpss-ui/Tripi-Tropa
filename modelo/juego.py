@@ -1,21 +1,20 @@
 import random
 
 import eventos
-from config import TAMAÑO_MAPA, ETNIAS, MAX_RONDAS, ALDEAS_LIBRES
+from config import ETNIAS, TAMAÑOS, CASILLAS_POR_ALDEA
 from modelo.tablero import Tablero
-from modelo.etnia import Etnia
-from modelo.asentamiento import Asentamiento
-from modelo.tropa import Tropa
-from modelo.jugador_humano import JugadorHumano
-from modelo.jugador_bot import JugadorBot
+from modelo.etnia import Etnia, Asentamiento, Tropa
+from modelo.jugadores import JugadorHumano, JugadorBot
 
 
 class Juego:
     """La partida: el tablero, los jugadores y el reloj de turnos."""
 
-    def __init__(self, tipo_humano):
-        self.tipo_humano = tipo_humano        # etnia que elige la persona
-        self.tablero = Tablero(TAMAÑO_MAPA)
+    def __init__(self, humanos, tamaño="NORMAL", semilla=None):
+        self.humanos = humanos                 # etnias que llevan personas (0, 1 o varias en el mismo ordenador)
+        lado, self.max_rondas = TAMAÑOS[tamaño]
+        self.tablero = Tablero(lado)
+        self.semilla = semilla                 # la misma semilla da la misma isla
         self.jugadores = []
         self.turno = 0                         # sube 1 cada vez que juega un jugador
 
@@ -25,33 +24,43 @@ class Juego:
         return self.turno // len(self.jugadores) + 1
 
     def iniciar_el_juego(self):
-        self.tablero.generar_mapa()
-        n = TAMAÑO_MAPA
-        cerca, lejos = round(n * 0.2), n - 1 - round(n * 0.2)
-        esquinas = [(cerca, cerca), (lejos, cerca), (cerca, lejos), (lejos, lejos)]
-        random.shuffle(esquinas)
-        orden = [self.tipo_humano] + [t for t in ETNIAS if t != self.tipo_humano]
-        for tipo, (x, y) in zip(orden, esquinas):
+        self.tablero.generar_mapa(self.semilla)
+        orden = list(self.humanos) + [t for t in ETNIAS if t not in self.humanos]   # las personas juegan primero
+        capitales = self._repartir_capitales(len(orden))
+        random.shuffle(capitales)
+        for tipo, capital in zip(orden, capitales):
             etnia = Etnia(tipo)
-            jugador = JugadorHumano(etnia) if tipo == self.tipo_humano else JugadorBot(etnia)
+            jugador = JugadorHumano(etnia) if tipo in self.humanos else JugadorBot(etnia)
             jugador.juego = self
             self.jugadores.append(jugador)
-            capital = self._llanura_mas_cercana(x, y)
             Asentamiento(capital, etnia)
-            Tropa("Guerrero", etnia, capital)
+            al_lado = next(c for c in self.tablero.vecinas(capital) if c.esta_libre())
+            Tropa("Guerrero", etnia, al_lado)          # al lado, para que la aldea pueda entrenar
         self._crear_aldeas_libres()
         eventos.recoger()                      # descarta los avisos de la preparación
 
-    def _llanura_mas_cercana(self, x, y):
-        libres = [c for c in self.tablero.todas() if c.tipo == "llanura" and c.asentamiento is None]
-        return min(libres, key=lambda c: (c.x - x) ** 2 + (c.y - y) ** 2)
+    def _repartir_capitales(self, cuantas):
+        """Capitales lo más separadas posible: la primera, la llanura más alejada del centro
+        de la isla; cada siguiente, la llanura más lejos de todas las anteriores."""
+        llanuras = [c for c in self.tablero.todas() if c.tipo == "llanura"
+                    and sum(v.esta_libre() for v in self.tablero.vecinas(c)) >= 2]    # con sitio alrededor
+        tierra = [c for c in self.tablero.todas() if c.tipo != "agua"]
+        cx = sum(c.x for c in tierra) / len(tierra)
+        cy = sum(c.y for c in tierra) / len(tierra)
+        capitales = [max(llanuras, key=lambda c: (c.x - cx) ** 2 + (c.y - cy) ** 2)]
+        while len(capitales) < cuantas:
+            capitales.append(max(llanuras, key=lambda c: min(self.tablero.distancia(c, o) for o in capitales)))
+        return capitales
 
     def _crear_aldeas_libres(self):
-        llanuras = [c for c in self.tablero.todas() if c.tipo == "llanura" and c.asentamiento is None]
+        """Aldeas neutrales repartidas por la isla (más cuanto más grande es), separadas entre sí."""
+        tierra = [c for c in self.tablero.todas() if c.tipo != "agua"]
+        total = len(self.jugadores) + len(tierra) // CASILLAS_POR_ALDEA
+        llanuras = [c for c in tierra if c.tipo == "llanura" and c.asentamiento is None]
         random.shuffle(llanuras)
         for casilla in llanuras:
             ocupadas = [a.casilla for a in self.aldeas()]
-            if len(ocupadas) >= len(self.jugadores) + ALDEAS_LIBRES:
+            if len(ocupadas) >= total:
                 break
             if all(self.tablero.distancia(casilla, o) >= 3 for o in ocupadas):
                 Asentamiento(casilla)
@@ -64,30 +73,28 @@ class Juego:
         self.turno += 1
         while self.get_jugador_actual().etnia.esta_eliminada():
             self.turno += 1
-        self._romper_alianzas_si_solo_quedan_aliadas()
         etnia = self.get_jugador_actual().etnia
-        etnia.producir_trufas()
+        etnia.producir_monedas()
         for tropa in etnia.tropas:
             tropa.reiniciar_turno()
         eventos.avisar("turno", etnia=etnia)
 
-    def _romper_alianzas_si_solo_quedan_aliadas(self):
-        """Solo puede quedar uno: si todas las vivas son aliadas, la alianza se rompe."""
-        vivas = self.etnias_vivas()
-        if len(vivas) > 1 and all(a.es_aliada(b) for a in vivas for b in vivas if a is not b):
-            for etnia in vivas:
-                for aliada in list(etnia.aliadas):
-                    etnia.romper_alianza(aliada)
-            eventos.avisar("solo_uno")
-
     def comprobar_victoria(self):
-        """Devuelve el Jugador ganador, o None si la partida sigue."""
+        """Devuelve el Jugador ganador, o None si la partida sigue.
+        Se acaba si queda un solo pueblo, si solo quedan dos y son aliados (ganan juntos)
+        o al pasar la última ronda (gana el de más puntos)."""
         vivas = self.etnias_vivas()
-        if len(vivas) == 1:
-            return vivas[0].jugador
-        if self.ronda > MAX_RONDAS:
+        solo_aliadas = len(vivas) == 2 and vivas[0].es_aliada(vivas[1])
+        if len(vivas) == 1 or solo_aliadas or self.ronda > self.max_rondas:
             return max(vivas, key=lambda e: e.puntuacion()).jugador
         return None
+
+    def ganadores(self, ganador):
+        """Las etnias que ganan: las dos aliadas si solo quedan ellas; si no, solo el ganador."""
+        vivas = self.etnias_vivas()
+        if len(vivas) == 2 and vivas[0].es_aliada(vivas[1]):
+            return vivas
+        return [ganador.etnia]
 
     # ---------- consultas útiles para la interfaz y los bots ----------
     def etnias_vivas(self):
@@ -97,10 +104,14 @@ class Juego:
         return [c.asentamiento for c in self.tablero.todas() if c.asentamiento]
 
     def casillas_para_mover(self, tropa):
-        if tropa.ha_hecho_algo:
+        if not tropa.puede_moverse():
             return []
         return self.tablero.casillas_alcanzables(tropa.casilla, tropa.movimiento)
 
     def objetivos_de(self, tropa):
         vecinas = self.tablero.vecinas(tropa.casilla)
         return [v.tropa for v in vecinas if v.tropa and tropa.puede_atacar(v.tropa)]
+
+    def puede_actuar(self, tropa):
+        """¿Le queda algo que hacer este turno (moverse o atacar a alguien)?"""
+        return bool(self.casillas_para_mover(tropa) or self.objetivos_de(tropa))

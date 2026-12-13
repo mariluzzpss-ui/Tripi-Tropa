@@ -1,0 +1,23 @@
+CRÉDITOS DE MÚSICA Y SONIDO
+===========================
+
+Música (Kevin MacLeod, incompetech.com)
+  Licencia: Creative Commons Atribución 4.0 — https://creativecommons.org/licenses/by/4.0/
+  - menu.ogg            "Master of the Feast"  Kevin MacLeod (incompetech.com)
+  - partida_calma.ogg   "Teller of the Tales"  Kevin MacLeod (incompetech.com)
+  - partida_batalla.ogg "Five Armies"          Kevin MacLeod (incompetech.com)
+  Cambio hecho: volumen igualado entre las tres y pasadas a OGG.
+
+Fanfarria, lamento y cuerno (OpenGameArt.org, licencia CC0 / dominio público)
+  - victoria.ogg  "Just a random fanfare"  de Spring Spring   https://opengameart.org/content/just-a-random-fanfare
+  - derrota.ogg   "Game Over"              de Kistol          https://opengameart.org/content/game-over
+  - turno.ogg     "War Horns" (primer toque de cuerno) de Eldritch Grim  https://opengameart.org/content/war-horns
+
+Efectos de sonido (Kenney, kenney.nl, licencia CC0 / dominio público)
+  - Packs: RPG Audio, Impact Sounds, Interface Sounds, Music Jingles
+  - clic (click_001), paso (footstep_grass_000), golpe (knifeSlice + impactPlate_heavy_000),
+    muerte (impactPunch_heavy_000 + dropLeather), captura (jingles_PIZZI10), entrenar (drawKnife1),
+    mejora (impactWood_heavy_000/001 + jingles_PIZZI02), alianza (jingles_PIZZI15),
+    ruptura (impactGlass_heavy_000), error (error_001), monedas (handleCoins)
+
+Fuentes: Lilita One y Kanit, SIL Open Font License (ver assets/fonts).
